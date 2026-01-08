@@ -3,27 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZELON | Modern Gastronomy</title>
+    <title>ZELON | Modern Urban Restaurant</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #FFD700;
-            --secondary-color: #000000;
-            --accent-color: #FFA500;
-            --light-color: #1A1A1A;
-            --dark-color: #0D0D0D;
-            --text-color: #FFFFFF;
-            --text-light: #CCCCCC;
-            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
-            --radius: 12px;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gold: #C5A572;
+            --dark-gold: #9d7d4f;
+            --gray: #8C8C8C;
+            --light-gray: #2a2a2a;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
         }
 
         html {
@@ -31,354 +27,399 @@
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            color: var(--text-color);
-            line-height: 1.6;
+            background-color: var(--black);
+            color: var(--white);
             overflow-x: hidden;
-            background-color: var(--secondary-color);
+            line-height: 1.6;
         }
 
-        h1, h2, h3, h4, h5 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-        }
-
-        .section-title h2 {
-            font-size: 2.8rem;
-            color: var(--primary-color);
-            display: inline-block;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            width: 100px;
-            height: 4px;
-            background-color: var(--primary-color);
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            margin-top: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: var(--secondary-color);
-            padding: 14px 32px;
-            border-radius: var(--radius);
-            text-decoration: none;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.9rem;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: var(--transition);
-            z-index: -1;
-        }
-
-        .btn:hover::before {
-            left: 100%;
-        }
-
-        .btn:hover {
-            background-color: var(--accent-color);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary-color);
-            color: var(--secondary-color);
-        }
-
-        /* Header & Navigation */
-        header {
+        /* Transparent Header with Background Image */
+        .site-header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             z-index: 1000;
-            background-color: rgba(13, 13, 13, 0.95);
-            padding: 20px 0;
-            transition: var(--transition);
+            background: rgba(10, 10, 10, 0.85);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            border-bottom: 1px solid rgba(197, 165, 114, 0.2);
+            padding: 20px 40px;
+            transition: all 0.4s ease;
         }
 
-        header.scrolled {
-            padding: 15px 0;
-            box-shadow: var(--shadow);
+        .site-header.scrolled {
+            padding: 15px 40px;
+            background: rgba(10, 10, 10, 0.95);
         }
 
         .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        /* Modern Logo Design */
         .logo {
+            font-size: 28px;
+            letter-spacing: 8px;
+            font-weight: 300;
+            color: var(--white);
+            text-transform: uppercase;
+            z-index: 1001;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        /* Transparent Navigation */
+        .main-nav {
             display: flex;
+            gap: 40px;
             align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
             text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 50px;
-            height: 50px;
-            background-color: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .logo-icon::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
-        .logo-text {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 2.2rem;
-            color: var(--primary-color);
+            font-size: 13px;
             letter-spacing: 2px;
             text-transform: uppercase;
-        }
-
-        .logo-text span {
-            color: var(--text-color);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 35px;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
+            transition: color 0.3s;
             position: relative;
-            font-size: 1rem;
-            letter-spacing: 1px;
+            padding: 5px 0;
         }
 
-        .nav-links a:hover {
-            color: var(--primary-color);
+        .nav-link:hover {
+            color: var(--gold);
         }
 
-        .nav-links a::after {
+        .nav-link::after {
             content: '';
             position: absolute;
-            width: 0;
-            height: 2px;
-            background-color: var(--primary-color);
-            bottom: -5px;
+            bottom: 0;
             left: 0;
-            transition: var(--transition);
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s;
         }
 
-        .nav-links a:hover::after {
+        .nav-link:hover::after {
             width: 100%;
+        }
+
+        .reservation-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 20px;
+        }
+
+        .reservation-btn:hover {
+            background: var(--gold);
+            color: var(--black);
         }
 
         .mobile-menu-btn {
             display: none;
             background: none;
             border: none;
-            color: var(--primary-color);
-            font-size: 1.8rem;
+            color: var(--white);
+            font-size: 24px;
             cursor: pointer;
-            transition: var(--transition);
+            z-index: 1001;
         }
 
-        .mobile-menu-btn:hover {
-            transform: rotate(90deg);
-        }
-
-        /* Hero Section */
-        .hero {
+        /* Hero Section with Background Image */
+        .hero-section {
             height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            display: flex;
-            align-items: center;
-            color: white;
-            text-align: center;
+            z-index: -1;
         }
 
         .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            color: var(--primary-color);
+        .hero-logo {
+            font-size: 80px;
+            letter-spacing: 15px;
+            font-weight: 300;
+            color: var(--white);
             text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
         }
 
-        .hero p {
-            font-size: 1.3rem;
+        .hero-logo span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: var(--gold);
             margin-bottom: 40px;
-            color: var(--text-light);
-            max-width: 700px;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 50px;
+            max-width: 600px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.8;
         }
 
-        .hero-buttons {
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Reservation Modal */
+        .reservation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
             display: flex;
             justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        /* About Section */
-        .about {
-            background-color: var(--dark-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0) 70%);
-            top: -150px;
-            right: -150px;
-            border-radius: 50%;
-        }
-
-        .about-content {
-            display: flex;
             align-items: center;
-            gap: 60px;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .reservation-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .reservation-container {
+            background-color: var(--black);
+            border: 1px solid rgba(197, 165, 114, 0.3);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 50px;
             position: relative;
-            z-index: 1;
+            transform: translateY(50px);
+            transition: transform 0.4s ease;
         }
 
-        .about-text {
-            flex: 1;
+        .reservation-modal.active .reservation-container {
+            transform: translateY(0);
         }
 
-        .about-image {
-            flex: 1;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transform: perspective(1000px) rotateY(-5deg);
-            transition: var(--transition);
+        .close-reservation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
 
-        .about-image:hover {
-            transform: perspective(1000px) rotateY(0deg);
+        .close-reservation:hover {
+            transform: rotate(90deg);
         }
 
-        .about-image img {
-            width: 100%;
-            height: auto;
+        .reservation-title {
+            font-size: 32px;
+            letter-spacing: 5px;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .reservation-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
             display: block;
-            transition: var(--transition);
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 8px;
+            text-transform: uppercase;
         }
 
-        .about-image:hover img {
-            transform: scale(1.05);
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 14px;
+            transition: all 0.3s;
         }
 
-        /* Modern Menu Slider */
-        .menu-slider-section {
-            background-color: var(--secondary-color);
-            overflow: hidden;
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: rgba(255, 255, 255, 0.08);
         }
 
-        .menu-slider-container {
-            max-width: 1000px;
+        .form-select {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 14px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A572' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 14px;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .submit-reservation {
+            grid-column: span 2;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 18px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .submit-reservation:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+        }
+
+        .reservation-info {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .reservation-info p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Restaurant Image Slider */
+        .restaurant-slider-section {
+            padding: 120px 0 80px;
+            background-color: var(--black);
+            position: relative;
+        }
+
+        .slider-container {
+            max-width: 1400px;
             margin: 0 auto;
             position: relative;
-        }
-
-        .menu-slider {
-            position: relative;
-            height: 550px;
-            border-radius: var(--radius);
             overflow: hidden;
-            box-shadow: var(--shadow);
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
         .slider-track {
             display: flex;
             transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
-            height: 100%;
+            height: 600px;
         }
 
         .slider-slide {
@@ -393,38 +434,34 @@
             object-fit: cover;
         }
 
-        .slide-content {
+        .slide-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
             background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            padding: 40px;
+            padding: 60px;
             color: white;
         }
 
         .slide-title {
-            font-size: 2.2rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
         }
 
         .slide-description {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            max-width: 600px;
-        }
-
-        .slide-price {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
+            font-size: 18px;
+            max-width: 700px;
+            color: var(--white);
+            line-height: 1.6;
         }
 
         .slider-nav {
             display: flex;
             justify-content: center;
-            margin-top: 30px;
+            margin-top: 40px;
             gap: 15px;
         }
 
@@ -432,14 +469,14 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: rgba(255, 215, 0, 0.3);
+            background-color: rgba(197, 165, 114, 0.3);
             border: none;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s;
         }
 
         .slider-dot.active {
-            background-color: var(--primary-color);
+            background-color: var(--gold);
             transform: scale(1.3);
         }
 
@@ -448,14 +485,14 @@
             top: 50%;
             transform: translateY(-50%);
             background-color: rgba(0, 0, 0, 0.7);
-            color: var(--primary-color);
+            color: var(--gold);
             border: none;
             width: 60px;
             height: 60px;
             border-radius: 50%;
             font-size: 1.5rem;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s;
             z-index: 10;
             display: flex;
             align-items: center;
@@ -463,274 +500,540 @@
         }
 
         .slider-arrow:hover {
-            background-color: var(--primary-color);
-            color: var(--secondary-color);
+            background-color: var(--gold);
+            color: var(--black);
         }
 
         .slider-arrow.prev {
-            left: -80px;
+            left: 30px;
         }
 
         .slider-arrow.next {
-            right: -80px;
+            right: 30px;
         }
 
-        /* Reservations */
-        .reservation {
-            background-color: var(--dark-color);
+        /* About ZELON Section */
+        .about-section {
+            padding: 100px 40px;
+            background-color: #111;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            padding-right: 40px;
+        }
+
+        .about-title {
+            font-size: 36px;
+            letter-spacing: 5px;
+            color: var(--white);
+            margin-bottom: 30px;
+            text-transform: uppercase;
             position: relative;
-            overflow: hidden;
         }
 
-        .reservation::before {
+        .about-title::after {
             content: '';
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0) 70%);
-            bottom: -200px;
-            left: -200px;
-            border-radius: 50%;
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: -10px;
+            left: 0;
         }
 
-        .reservation .section-title h2 {
-            color: var(--primary-color);
-        }
-
-        .reservation-form {
-            max-width: 700px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .form-group {
-            text-align: left;
-        }
-
-        .form-group.full-width {
-            grid-column: span 2;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px 20px;
-            border-radius: var(--radius);
-            border: 1px solid #333;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--text-color);
-            font-family: 'Roboto', sans-serif;
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
-        }
-
-        /* Testimonials */
-        .testimonials {
-            background-color: var(--secondary-color);
-        }
-
-        .testimonials-slider {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .testimonial {
-            background-color: var(--light-color);
-            padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            margin: 0 20px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
-        }
-
-        .testimonial-rating {
-            color: var(--primary-color);
+        .about-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
             margin-bottom: 20px;
-            font-size: 1.3rem;
         }
 
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 25px;
-            font-size: 1.1rem;
+        .about-description {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(197, 165, 114, 0.2);
+            border-radius: 5px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            color: var(--gold);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            height: 500px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        .section-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 36px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Beautiful Menu Section */
+        .menu-section {
+            background-color: var(--black);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-title {
+            font-size: 18px;
+            color: var(--white);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-size: 18px;
+            font-weight: 400;
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .menu-item-description {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .menu-item-highlight {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            border: 1px solid rgba(197, 165, 114, 0.3);
+            padding: 3px 10px;
+            border-radius: 2px;
+        }
+
+        /* Location Section */
+        .location-section {
+            background-color: #111;
+        }
+
+        .location-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .info-card {
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 30px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--white);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .info-text {
+            color: var(--gray);
+            font-size: 14px;
             line-height: 1.8;
         }
 
-        .testimonial-author {
-            font-weight: 700;
-            color: var(--primary-color);
-            font-size: 1.2rem;
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Brunch Section */
+        .brunch-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), 
+                        url('https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=70');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .brunch-schedule {
+            font-size: 20px;
+            color: var(--white);
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .brunch-schedule span {
+            color: var(--gold);
+            display: block;
+            margin-top: 10px;
+            font-size: 24px;
+        }
+
+        /* People Section */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .people-card {
+            text-align: center;
+        }
+
+        .people-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 30px;
+            border: 2px solid rgba(197, 165, 114, 0.3);
+        }
+
+        .people-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .people-name {
+            font-size: 20px;
+            color: var(--white);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .people-role {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .people-description {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Social Section */
+        .social-section {
+            background-color: #111;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
         }
 
         /* Footer */
-        footer {
-            background-color: var(--dark-color);
-            color: var(--text-color);
-            padding: 70px 0 30px;
-            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        .site-footer {
+            background-color: #000;
+            padding: 80px 40px 40px;
+            border-top: 1px solid rgba(197, 165, 114, 0.2);
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
-            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .footer-column h3 {
-            color: var(--primary-color);
-            font-size: 1.4rem;
-            margin-bottom: 25px;
-            position: relative;
-            padding-bottom: 10px;
+        .footer-section h3 {
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-transform: uppercase;
         }
 
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background-color: var(--primary-color);
-            bottom: 0;
-            left: 0;
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 10px;
+            font-size: 14px;
         }
 
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: var(--text-light);
+        .footer-social a {
+            color: var(--white);
             text-decoration: none;
-            transition: var(--transition);
-            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
         }
 
-        .footer-links a:hover {
-            color: var(--primary-color);
-            transform: translateX(5px);
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .social-icons a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            background-color: rgba(255, 215, 0, 0.1);
-            border-radius: 50%;
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: var(--transition);
-            font-size: 1.2rem;
-        }
-
-        .social-icons a:hover {
-            background-color: var(--primary-color);
-            color: var(--secondary-color);
-            transform: translateY(-5px);
+        .footer-social a:hover {
+            color: var(--gold);
         }
 
         .copyright {
             text-align: center;
+            margin-top: 60px;
             padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-light);
-            font-size: 0.9rem;
+            color: var(--gray);
+            font-size: 12px;
         }
 
-        .copyright i {
-            color: var(--primary-color);
-            margin: 0 5px;
+        /* Hashtag Elements */
+        .hashtag {
+            position: fixed;
+            right: 40px;
+            color: var(--gold);
+            font-size: 16px;
+            letter-spacing: 2px;
+            z-index: 100;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
         }
 
-        /* Responsive Design */
-        @media (max-width: 1100px) {
-            .slider-arrow.prev {
-                left: 20px;
+        .hashtag:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .slider-container {
+                max-width: 95%;
             }
             
-            .slider-arrow.next {
-                right: 20px;
-            }
-        }
-
-        @media (max-width: 992px) {
             .about-content {
-                flex-direction: column;
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-logo {
+                font-size: 60px;
+                letter-spacing: 12px;
             }
             
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
+            .section-title {
+                font-size: 30px;
             }
             
-            .hero h1 {
-                font-size: 3.2rem;
-            }
-            
-            .menu-slider {
+            .slider-track {
                 height: 500px;
             }
+            
+            .slide-overlay {
+                padding: 40px;
+            }
+            
+            .slide-title {
+                font-size: 28px;
+            }
+            
+            .slide-description {
+                font-size: 16px;
+            }
+            
+            .reservation-title {
+                font-size: 28px;
+            }
         }
 
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background-color: var(--dark-color);
-                flex-direction: column;
-                align-items: center;
-                padding: 30px 0;
-                transform: translateY(-100%);
-                opacity: 0;
-                transition: var(--transition);
-                box-shadow: var(--shadow);
-                border-top: 1px solid rgba(255, 215, 0, 0.1);
-                z-index: 999;
+        @media (max-width: 900px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
             
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
+            .about-text {
+                padding-right: 0;
             }
             
-            .nav-links li {
-                margin: 15px 0;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
+            .about-image {
+                height: 400px;
             }
             
             .reservation-form {
@@ -741,175 +1044,200 @@
                 grid-column: span 1;
             }
             
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            section {
-                padding: 60px 0;
-            }
-            
-            .menu-slider {
-                height: 450px;
-            }
-            
-            .slide-content {
-                padding: 25px;
-            }
-            
-            .slide-title {
-                font-size: 1.8rem;
+            .submit-reservation {
+                grid-column: span 1;
             }
         }
 
-        @media (max-width: 576px) {
-            .footer-content {
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 15px 20px;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.4s ease;
+                z-index: 1000;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .hero-logo {
+                font-size: 40px;
+                letter-spacing: 8px;
+            }
+            
+            .hero-subtitle {
+                font-size: 14px;
+            }
+            
+            .slider-track {
+                height: 400px;
+            }
+            
+            .slide-overlay {
+                padding: 30px;
+            }
+            
+            .slide-title {
+                font-size: 24px;
+            }
+            
+            .slider-arrow {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 80px 20px;
+            }
+            
+            .menu-grid {
                 grid-template-columns: 1fr;
             }
             
-            .hero h1 {
-                font-size: 2.2rem;
+            .gallery-grid {
+                grid-template-columns: 1fr;
             }
             
-            .section-title h2 {
-                font-size: 2.2rem;
+            .hashtag {
+                display: none;
             }
             
-            .hero-buttons {
+            .reservation-container {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo {
+                font-size: 32px;
+                letter-spacing: 6px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .menu-categories {
                 flex-direction: column;
                 align-items: center;
             }
             
-            .menu-slider {
-                height: 400px;
+            .category-btn {
+                width: 100%;
+                max-width: 250px;
             }
             
-            .logo-text {
-                font-size: 1.8rem;
+            .slider-track {
+                height: 350px;
             }
             
-            .logo-icon {
-                width: 40px;
-                height: 40px;
+            .slide-overlay {
+                padding: 20px;
+            }
+            
+            .slide-title {
+                font-size: 20px;
+            }
+            
+            .slide-description {
+                font-size: 14px;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservation-title {
+                font-size: 24px;
+            }
+            
+            .reservation-container {
+                padding: 20px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header & Navigation -->
-    <header id="header">
-        <div class="container header-container">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <svg width="30" height="30" viewBox="0 0 100 100">
-                        <path d="M50,10 L90,90 L10,90 Z" fill="#000000"/>
-                    </svg>
-                </div>
-                <div class="logo-text">ZEL<span>ON</span></div>
-            </a>
+    <!-- Transparent Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <div class="logo">ZEL<span>ON</span></div>
+            
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">Experience</a></li>
-                <li><a href="#menu">Signature Dishes</a></li>
-                <li><a href="#reservation">Reserve</a></li>
-                <li><a href="#testimonials">Reviews</a></li>
-                <li><a href="#contact">Visit Us</a></li>
-            </ul>
+            
+            <nav class="main-nav" id="mainNav">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#menu" class="nav-link">MENU</a>
+                <a href="#location" class="nav-link">LOCATION</a>
+                <a href="#brunch" class="nav-link">BRUNCH</a>
+                <a href="#people" class="nav-link">OUR PEOPLE</a>
+                <a href="#social" class="nav-link">SOCIAL</a>
+                <button class="reservation-btn" id="openReservation">RESERVATIONS</button>
+            </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <h1>ZELON GASTRONOMY</h1>
-                <p>Where culinary innovation meets dramatic presentation. Experience bold flavors in an atmosphere of modern elegance, where every dish tells a story and every visit becomes a memory.</p>
-                <div class="hero-buttons">
-                    <a href="#reservation" class="btn">Reserve Your Table</a>
-                    <a href="#menu" class="btn btn-outline">View Signature Dishes</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>The Zelon Experience</h2>
-                <p>Modern gastronomy redefined through innovative techniques and dramatic presentation</p>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Zelon restaurant interior">
-                </div>
-                <div class="about-text">
-                    <h3>Where Drama Meets Flavor</h3>
-                    <p>At Zelon, we believe dining should be an immersive experience. Our chefs combine molecular gastronomy with traditional techniques to create dishes that surprise and delight all the senses.</p>
-                    <p>Our philosophy is built on three pillars: <strong>innovation</strong> in technique, <strong>drama</strong> in presentation, and <strong>depth</strong> in flavor. Each dish is meticulously crafted to tell a story and evoke emotion.</p>
-                    <p>The Zelon kitchen is led by Executive Chef Marco Valenti, whose background in both classical French cuisine and avant-garde culinary arts creates a unique fusion of tradition and innovation.</p>
-                    <a href="#reservation" class="btn" style="margin-top: 20px;">Book Your Experience</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modern Menu Slider Section -->
-    <section class="menu-slider-section" id="menu">
-        <div class="container">
-            <div class="section-title">
-                <h2>Signature Dishes</h2>
-                <p>Our culinary creations that redefine modern gastronomy</p>
-            </div>
-            <div class="menu-slider-container">
-                <button class="slider-arrow prev" id="prevSlide">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <div class="menu-slider">
-                    <div class="slider-track" id="sliderTrack">
-                        <!-- Slides will be generated by JavaScript -->
-                    </div>
-                </div>
-                <button class="slider-arrow next" id="nextSlide">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <div class="slider-nav" id="sliderNav">
-                    <!-- Navigation dots will be generated by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reservation Section -->
-    <section class="reservation" id="reservation">
-        <div class="container">
-            <div class="section-title">
-                <h2>Reserve Your Table</h2>
-                <p>Secure your spot for an unforgettable dining experience at Zelon</p>
-            </div>
+    <!-- Reservation Modal -->
+    <div class="reservation-modal" id="reservationModal">
+        <div class="reservation-container">
+            <button class="close-reservation" id="closeReservation">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="reservation-title">RESERVE A TABLE</h2>
+            <div class="reservation-subtitle">BOOK YOUR ZELON EXPERIENCE</div>
+            
             <form class="reservation-form" id="reservationForm">
                 <div class="form-group">
-                    <label for="name">Full Name *</label>
-                    <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    <label class="form-label" for="resName">FULL NAME *</label>
+                    <input type="text" id="resName" class="form-input" placeholder="Your Name" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                    <label class="form-label" for="resEmail">EMAIL ADDRESS *</label>
+                    <input type="email" id="resEmail" class="form-input" placeholder="Your Email" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="phone">Phone Number *</label>
-                    <input type="tel" id="phone" class="form-control" placeholder="Your Phone" required>
+                    <label class="form-label" for="resPhone">PHONE NUMBER *</label>
+                    <input type="tel" id="resPhone" class="form-input" placeholder="Your Phone Number" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="date">Date *</label>
-                    <input type="date" id="date" class="form-control" required>
+                    <label class="form-label" for="resDate">DATE *</label>
+                    <input type="date" id="resDate" class="form-input" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="time">Time *</label>
-                    <select id="time" class="form-control" required>
+                    <label class="form-label" for="resTime">TIME *</label>
+                    <select id="resTime" class="form-select" required>
                         <option value="">Select Time</option>
                         <option value="18:00">6:00 PM</option>
                         <option value="18:30">6:30 PM</option>
@@ -918,12 +1246,14 @@
                         <option value="20:00">8:00 PM</option>
                         <option value="20:30">8:30 PM</option>
                         <option value="21:00">9:00 PM</option>
+                        <option value="21:30">9:30 PM</option>
                     </select>
                 </div>
+                
                 <div class="form-group">
-                    <label for="guests">Number of Guests *</label>
-                    <select id="guests" class="form-control" required>
-                        <option value="">Select Guests</option>
+                    <label class="form-label" for="resGuests">GUESTS *</label>
+                    <select id="resGuests" class="form-select" required>
+                        <option value="">Number of Guests</option>
                         <option value="1">1 Person</option>
                         <option value="2">2 People</option>
                         <option value="3">3 People</option>
@@ -931,119 +1261,358 @@
                         <option value="5">5 People</option>
                         <option value="6">6 People</option>
                         <option value="7">7 People</option>
-                        <option value="8">8+ People</option>
+                        <option value="8">8 People</option>
+                        <option value="9">9 People</option>
+                        <option value="10">10+ People</option>
                     </select>
                 </div>
+                
                 <div class="form-group full-width">
-                    <label for="special">Special Requests</label>
-                    <textarea id="special" class="form-control" rows="4" placeholder="Dietary restrictions, celebrations, or special preferences"></textarea>
+                    <label class="form-label" for="resOccasion">OCCASION</label>
+                    <select id="resOccasion" class="form-select">
+                        <option value="">Select Occasion</option>
+                        <option value="anniversary">Anniversary</option>
+                        <option value="birthday">Birthday</option>
+                        <option value="business">Business Dinner</option>
+                        <option value="date">Date Night</option>
+                        <option value="family">Family Gathering</option>
+                        <option value="other">Other</option>
+                    </select>
                 </div>
+                
                 <div class="form-group full-width">
-                    <button type="submit" class="btn">Reserve Now</button>
+                    <label class="form-label" for="resRequests">SPECIAL REQUESTS</label>
+                    <textarea id="resRequests" class="form-textarea" placeholder="Dietary restrictions, allergies, seating preferences, or other requests"></textarea>
                 </div>
+                
+                <button type="submit" class="submit-reservation">CONFIRM RESERVATION</button>
             </form>
+            
+            <div class="reservation-info">
+                <p>For same-day reservations, please call us at <strong>+30 210 000 0000</strong></p>
+                <p>Large party bookings (8+ guests) require 24-hour advance notice</p>
+                <p>Cancellations must be made at least 4 hours before reservation time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-logo">ZEL<span>ON</span></h1>
+            <div class="hero-subtitle">MODERN URBAN RESTAURANT</div>
+            <p class="hero-description">
+                An all-day bar restaurant, that echoes the opulence of urban Athens, a touch of 
+                industrial modernity and a festive spirit. A hidden gem, located in the most exclusive area.
+            </p>
+            <button class="reservation-btn" id="heroReservationBtn">RESERVE A TABLE</button>
+        </div>
+        <a href="#about" class="scroll-down">EXPLORE ZELON</a>
+    </section>
+
+    <!-- Restaurant Image Slider -->
+    <section class="restaurant-slider-section" id="restaurantSlider">
+        <button class="slider-arrow prev" id="prevSlide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <div class="slider-container">
+            <div class="slider-track" id="sliderTrack">
+                <!-- Slides will be generated by JavaScript -->
+            </div>
+        </div>
+        
+        <button class="slider-arrow next" id="nextSlide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="slider-nav" id="sliderNav">
+            <!-- Navigation dots will be generated by JavaScript -->
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>Guest Reviews</h2>
-                <p>What our guests say about their Zelon experience</p>
-            </div>
-            <div class="testimonials-slider">
-                <div class="testimonial">
-                    <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+    <!-- About ZELON Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-subtitle">Our Story</div>
+                    <h2 class="about-title">ABOUT ZELON</h2>
+                    <p class="about-description">
+                        Often, bars and restaurants are harmoniously intertwined with the flair of the area they are in. 
+                        Through an intricate and fascinating exchange they shape jointly the atmosphere of the neighborhood. 
+                        The city center enters a new era with the arrival of ZELON.
+                    </p>
+                    <p class="about-description">
+                        Founded in 2018, ZELON represents the fusion of traditional Greek hospitality with contemporary 
+                        urban design. Our space masterfully blends marble and sheet iron with concrete and curated street 
+                        art, creating a unique dining experience that resonates with both locals and international visitors.
+                    </p>
+                    <p class="about-description">
+                        Our culinary philosophy is built on three pillars: respect for local ingredients, innovation in 
+                        technique, and drama in presentation. Each dish tells a story of Athens - past, present, and future.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Years Excellence</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Signature Dishes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">Happy Guests</div>
+                        </div>
                     </div>
-                    <p class="testimonial-text">"Zelon isn't just a meal; it's a performance. The 'Liquid Gold' dessert with its edible gold leaf and nitrogen-frozen berries was breathtaking. Every dish is a work of art that surprises and delights. This is the future of fine dining."</p>
-                    <p class="testimonial-author">- Alexandra Chen</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zelon Restaurant Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="content-section menu-section">
+        <div class="section-wrapper">
+            <div class="section-subtitle">Culinary Experience</div>
+            <h2 class="section-title">OUR MENU</h2>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Dishes</button>
+                <button class="category-btn" data-category="starters">Starters</button>
+                <button class="category-btn" data-category="mains">Main Courses</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="drinks">Wine & Drinks</button>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="reservation-btn" id="menuReservationBtn">RESERVE FOR DINNER</button>
+            </div>
+        </div>
+        
+        <div class="hashtag" style="top: 50%;">#zelonmenu</div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="content-section location-section">
+        <div class="section-wrapper">
+            <div class="section-subtitle">Visit Us</div>
+            <h2 class="section-title">LOCATION & HOURS</h2>
+            
+            <div class="location-info">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="info-title">ADDRESS</h3>
+                    <p class="info-text">Main Street 123<br>Athens 10673, Greece</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="info-title">HOURS</h3>
+                    <p class="info-text">
+                        Monday - Thursday: 6PM - 12AM<br>
+                        Friday - Saturday: 6PM - 2AM<br>
+                        Sunday: 12PM - 10PM
+                    </p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="info-title">RESERVATIONS</h3>
+                    <p class="info-text">+30 210 000 0000<br>reservations@zelon.com</p>
+                </div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dining Area">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Food Presentation">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior">
+                </div>
+            </div>
+        </div>
+        
+        <div class="hashtag" style="top: 60%;">#urbanathens</div>
+    </section>
+
+    <!-- Brunch Section -->
+    <section id="brunch" class="content-section brunch-section">
+        <div class="section-wrapper">
+            <div class="section-subtitle">Weekend Special</div>
+            <h2 class="section-title">BRUNCH AT ZELON</h2>
+            
+            <div class="brunch-schedule">
+                Beyond an ordinary brunch experience<br>
+                <span>SATURDAY & SUNDAY</span>
+                10:00 AM - 3:00 PM
+            </div>
+            
+            <button class="reservation-btn" id="brunchReservationBtn">RESERVE FOR BRUNCH</button>
+        </div>
+        
+        <div class="hashtag" style="top: 70%;">#brunchparty</div>
+    </section>
+
+    <!-- People Section -->
+    <section id="people" class="content-section">
+        <div class="section-wrapper">
+            <div class="section-subtitle">Meet The Team</div>
+            <h2 class="section-title">OUR PEOPLE</h2>
+            
+            <div class="people-grid">
+                <div class="people-card">
+                    <div class="people-image">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chef Marco">
+                    </div>
+                    <h3 class="people-name">MARCO VALENTI</h3>
+                    <div class="people-role">Executive Chef</div>
+                    <p class="people-description">
+                        With over 15 years of experience in Michelin-starred restaurants across Europe, 
+                        Chef Marco brings innovative techniques and bold flavors to the Zelon kitchen.
+                    </p>
+                </div>
+                
+                <div class="people-card">
+                    <div class="people-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sommelier Elena">
+                    </div>
+                    <h3 class="people-name">ELENA SOTIROPOULOU</h3>
+                    <div class="people-role">Head Sommelier</div>
+                    <p class="people-description">
+                        Elena curates our extensive wine collection, focusing on rare Greek varieties and 
+                        international selections that perfectly complement our menu.
+                    </p>
+                </div>
+                
+                <div class="people-card">
+                    <div class="people-image">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Manager Sophia">
+                    </div>
+                    <h3 class="people-name">SOPHIA KOSTOPOULOU</h3>
+                    <div class="people-role">General Manager</div>
+                    <p class="people-description">
+                        Sophia ensures every guest experiences Zelon's signature hospitality, overseeing 
+                        service and operations with meticulous attention to detail.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hashtag" style="top: 80%;">#urbanexperience</div>
+    </section>
+
+    <!-- Social Section -->
+    <section id="social" class="content-section social-section">
+        <div class="section-wrapper">
+            <div class="section-subtitle">Connect With Us</div>
+            <h2 class="section-title">FOLLOW ZELON</h2>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <i class="fab fa-instagram"></i> INSTAGRAM
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-facebook-f"></i> FACEBOOK
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-tripadvisor"></i> TRIPADVISOR
+                </a>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social 3">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>ZELON</h3>
-                    <p>Redefining modern gastronomy through innovation, drama, and flavor. Experience culinary artistry in an atmosphere of contemporary elegance.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Location & Hours</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-map-marker-alt"></i> 88 Innovation Drive</li>
-                        <li style="margin-left: 20px;">Culinary District, NY 10001</li>
-                        <li><i class="fas fa-clock"></i> Tue-Thu: 6PM - 10PM</li>
-                        <li><i class="fas fa-clock"></i> Fri-Sat: 6PM - 11PM</li>
-                        <li><i class="fas fa-clock"></i> Sunday: 5PM - 9PM</li>
-                        <li><i class="fas fa-clock"></i> Monday: Closed</li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-phone"></i> (212) 555-HEAT</li>
-                        <li><i class="fas fa-envelope"></i> reservations@zelon.com</li>
-                        <li><i class="fas fa-users"></i> Private Events</li>
-                        <li><i class="fas fa-utensils"></i> Chef's Table Experience</li>
-                        <li><i class="fas fa-wine-glass-alt"></i> Wine Pairing Dinners</li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">The Experience</a></li>
-                        <li><a href="#menu">Signature Dishes</a></li>
-                        <li><a href="#reservation">Reservations</a></li>
-                        <li><a href="#testimonials">Reviews</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>RESERVATION</h3>
+                <p>T: [+30] 210 000 0000</p>
+                <p>For table booking</p>
+                <p>info@zelon.com</p>
             </div>
-            <div class="copyright">
-                <p>&copy; 2023 ZELON Gastronomy. All rights reserved. | Crafted with <i class="fas fa-heart"></i> for culinary innovators</p>
+            
+            <div class="footer-section">
+                <h3>ADDRESS</h3>
+                <p>Main Street 123</p>
+                <p>Athens 10673, Greece</p>
+                <p>Nearest metro: Syntagma</p>
             </div>
+            
+            <div class="footer-section footer-social">
+                <h3>FOLLOW</h3>
+                <a href="#">INSTAGRAM</a>
+                <a href="#">FACEBOOK</a>
+                <a href="#">TRIPADVISOR</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>NEWSLETTER</h3>
+                <p>Subscribe for updates</p>
+                <p>Events, special menus & more</p>
+                <button class="reservation-btn" style="margin-top: 15px; padding: 8px 20px;">SUBSCRIBE</button>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© ZELON 2023 | MODERN URBAN RESTAURANT | ATHENS</p>
         </div>
     </footer>
 
     <script>
         // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
+        const mainNav = document.getElementById('mainNav');
         
         mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
                 ? '<i class="fas fa-times"></i>' 
                 : '<i class="fas fa-bars"></i>';
         });
         
         // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+                mainNav.classList.remove('active');
                 mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
             });
         });
         
         // Header scroll effect
         window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
+            const header = document.getElementById('siteHeader');
             if (window.scrollY > 50) {
                 header.classList.add('scrolled');
             } else {
@@ -1051,68 +1620,170 @@
             }
         });
         
-        // Menu slider data
-        const menuSlides = [
+        // Reservation Modal Functionality
+        const reservationModal = document.getElementById('reservationModal');
+        const openReservationBtn = document.getElementById('openReservation');
+        const heroReservationBtn = document.getElementById('heroReservationBtn');
+        const menuReservationBtn = document.getElementById('menuReservationBtn');
+        const brunchReservationBtn = document.getElementById('brunchReservationBtn');
+        const closeReservationBtn = document.getElementById('closeReservation');
+        const reservationForm = document.getElementById('reservationForm');
+        
+        // Function to open reservation modal
+        function openReservationModal() {
+            reservationModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        // Function to close reservation modal
+        function closeReservationModal() {
+            reservationModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        }
+        
+        // Event listeners for opening reservation modal
+        openReservationBtn.addEventListener('click', openReservationModal);
+        heroReservationBtn.addEventListener('click', openReservationModal);
+        menuReservationBtn.addEventListener('click', openReservationModal);
+        brunchReservationBtn.addEventListener('click', openReservationModal);
+        
+        // Event listener for closing reservation modal
+        closeReservationBtn.addEventListener('click', closeReservationModal);
+        
+        // Close modal when clicking outside the form
+        reservationModal.addEventListener('click', (e) => {
+            if (e.target === reservationModal) {
+                closeReservationModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && reservationModal.classList.contains('active')) {
+                closeReservationModal();
+            }
+        });
+        
+        // Handle reservation form submission
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('resName').value;
+            const email = document.getElementById('resEmail').value;
+            const phone = document.getElementById('resPhone').value;
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+            const guests = document.getElementById('resGuests').value;
+            
+            // Simple validation
+            if (!name || !email || !phone || !date || !time || !guests) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+            
+            // Format date for display
+            const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Format time for display
+            const timeOptions = { hour: 'numeric', minute: '2-digit', hour12: true };
+            const formattedTime = new Date(`2000-01-01T${time}`).toLocaleTimeString('en-US', timeOptions);
+            
+            // In a real application, you would send this data to a server
+            // For now, show a success message
+            const confirmationMessage = `
+                Thank you, ${name}!
+                
+                Your reservation has been confirmed:
+                - Date: ${formattedDate}
+                - Time: ${formattedTime}
+                - Guests: ${guests} ${guests === '1' ? 'person' : 'people'}
+                - Contact: ${phone}
+                
+                A confirmation email has been sent to ${email}
+                
+                We look forward to welcoming you at ZELON!
+            `;
+            
+            alert(confirmationMessage);
+            
+            // Reset form
+            reservationForm.reset();
+            
+            // Close modal
+            closeReservationModal();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('resDate').setAttribute('min', today);
+        });
+        
+        // Set minimum date for reservation to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('resDate').setAttribute('min', today);
+        
+        // Image Slider Data
+        const sliderSlides = [
             {
                 id: 1,
-                name: "Liquid Gold Caviar",
-                description: "Molecular gastronomy creation with golden caviar pearls, sea urchin foam, and crispy quinoa. Served with edible gold leaf.",
-                price: "$42",
-                image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                title: "THE ZELON EXPERIENCE",
+                description: "An all-day bar restaurant that echoes the opulence of urban Athens with a touch of industrial modernity and festive spirit. Our space masterfully blends marble and sheet iron with concrete and curated street art.",
+                image: "https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             },
             {
                 id: 2,
-                name: "Black Truffle Symphony",
-                description: "Hand-cut tajarin pasta with black winter truffle, Parmigiano-Reggiano foam, and truffle essence reduction.",
-                price: "$58",
-                image: "https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                title: "INDUSTRIAL ELEGANCE",
+                description: "Our interior design combines raw industrial elements with luxurious finishes. Exposed concrete meets custom brass fixtures, creating an atmosphere that is both edgy and sophisticated.",
+                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             },
             {
                 id: 3,
-                name: "A5 Wagyu Nocturne",
-                description: "Japanese A5 Wagyu beef with smoked potato puree, charred baby vegetables, and black garlic demi-glace.",
-                price: "$96",
-                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                title: "CULINARY THEATER",
+                description: "Watch our chefs at work in our open kitchen, where culinary artistry becomes performance. Each dish is prepared with precision and presented with dramatic flair.",
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             },
             {
                 id: 4,
-                name: "Coral Reef Dessert",
-                description: "White chocolate coral, yuzu foam, passion fruit pearls, and matcha sand. Served with liquid nitrogen frozen berries.",
-                price: "$24",
-                image: "https://images.unsplash.com/photo-1624353365286-3f8d62dadadf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80"
+                title: "URBAN OASIS",
+                description: "Our hidden courtyard offers an escape from the city bustle. With lush greenery, ambient lighting, and comfortable seating, it's the perfect spot for intimate dinners or social gatherings.",
+                image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             },
             {
                 id: 5,
-                name: "Midnight Ocean",
-                description: "Squid ink risotto with scallop carpaccio, sea asparagus, and lemon air. Topped with crispy fried squid.",
-                price: "$38",
-                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1981&q=80"
+                title: "CURATED BAR EXPERIENCE",
+                description: "Our bar features an extensive selection of rare spirits, craft cocktails, and an award-winning wine list. Each drink is crafted with the same attention to detail as our culinary creations.",
+                image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             }
         ];
         
-        // Menu Slider functionality
+        // Image Slider functionality
         const sliderTrack = document.getElementById('sliderTrack');
         const sliderNav = document.getElementById('sliderNav');
         const prevBtn = document.getElementById('prevSlide');
         const nextBtn = document.getElementById('nextSlide');
         
         let currentSlide = 0;
+        let slideInterval;
         
         // Render slides
         function renderSlides() {
             sliderTrack.innerHTML = '';
             sliderNav.innerHTML = '';
             
-            menuSlides.forEach((slide, index) => {
+            sliderSlides.forEach((slide, index) => {
                 // Create slide
                 const slideElement = document.createElement('div');
                 slideElement.className = 'slider-slide';
                 slideElement.innerHTML = `
-                    <img src="${slide.image}" alt="${slide.name}" class="slider-image">
-                    <div class="slide-content">
-                        <h3 class="slide-title">${slide.name}</h3>
+                    <img src="${slide.image}" alt="${slide.title}" class="slider-image">
+                    <div class="slide-overlay">
+                        <h2 class="slide-title">${slide.title}</h2>
                         <p class="slide-description">${slide.description}</p>
-                        <div class="slide-price">${slide.price}</div>
                     </div>
                 `;
                 sliderTrack.appendChild(slideElement);
@@ -1148,29 +1819,41 @@
         function goToSlide(index) {
             currentSlide = index;
             updateSlider();
+            resetSlideInterval();
         }
         
         // Next slide
         function nextSlide() {
-            currentSlide = (currentSlide + 1) % menuSlides.length;
+            currentSlide = (currentSlide + 1) % sliderSlides.length;
             updateSlider();
+            resetSlideInterval();
         }
         
         // Previous slide
         function prevSlide() {
-            currentSlide = (currentSlide - 1 + menuSlides.length) % menuSlides.length;
+            currentSlide = (currentSlide - 1 + sliderSlides.length) % sliderSlides.length;
             updateSlider();
+            resetSlideInterval();
+        }
+        
+        // Start auto slide interval
+        function startSlideInterval() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        // Reset slide interval
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            startSlideInterval();
         }
         
         // Initialize slider
         renderSlides();
+        startSlideInterval();
         
         // Add event listeners
         prevBtn.addEventListener('click', prevSlide);
         nextBtn.addEventListener('click', nextSlide);
-        
-        // Auto-advance slides every 5 seconds
-        let slideInterval = setInterval(nextSlide, 5000);
         
         // Pause auto-advance on hover
         sliderTrack.addEventListener('mouseenter', () => {
@@ -1178,37 +1861,129 @@
         });
         
         sliderTrack.addEventListener('mouseleave', () => {
-            slideInterval = setInterval(nextSlide, 5000);
+            startSlideInterval();
         });
         
-        // Reservation form submission
-        const reservationForm = document.getElementById('reservationForm');
-        reservationForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const name = document.getElementById('name').value;
-            const date = document.getElementById('date').value;
-            const guests = document.getElementById('guests').value;
-            
-            // Simple validation
-            if (!name || !date || !guests) {
-                alert('Please fill in all required fields');
-                return;
+        // Menu data
+        const menuItems = [
+            {
+                id: 1,
+                name: "Truffle Arancini",
+                description: "Crispy risotto balls with black truffle, mozzarella, served with saffron aioli",
+                price: "€18",
+                category: "starters",
+                highlight: "Signature Dish"
+            },
+            {
+                id: 2,
+                name: "Octopus Carpaccio",
+                description: "Thinly sliced octopus with smoked paprika oil, lemon confit, and micro herbs",
+                price: "€22",
+                category: "starters",
+                highlight: "Local Catch"
+            },
+            {
+                id: 3,
+                name: "A5 Wagyu Tenderloin",
+                description: "Japanese A5 Wagyu with truffle mashed potatoes, seasonal vegetables, red wine jus",
+                price: "€98",
+                category: "mains",
+                highlight: "Chef's Special"
+            },
+            {
+                id: 4,
+                name: "Black Cod Miso",
+                description: "Marinated black cod with white miso, ginger, and sesame, served with jasmine rice",
+                price: "€42",
+                category: "mains",
+                highlight: "Most Popular"
+            },
+            {
+                id: 5,
+                name: "Lamb Rack",
+                description: "Herb-crusted lamb rack with rosemary potatoes, ratatouille, mint jus",
+                price: "€48",
+                category: "mains",
+                highlight: ""
+            },
+            {
+                id: 6,
+                name: "Chocolate Sphere",
+                description: "Dark chocolate sphere with salted caramel, vanilla ice cream, gold leaf",
+                price: "€16",
+                category: "desserts",
+                highlight: "Must Try"
+            },
+            {
+                id: 7,
+                name: "Greek Yogurt Cheesecake",
+                description: "Creamy Greek yogurt cheesecake with orange blossom honey and pistachio crumb",
+                price: "€14",
+                category: "desserts",
+                highlight: "Local Ingredients"
+            },
+            {
+                id: 8,
+                name: "Assyrtiko White Wine",
+                description: "Santorini Assyrtiko, Domaine Sigalas, 2021 - Citrus notes, mineral finish",
+                price: "€12/glass",
+                category: "drinks",
+                highlight: "Greek Wine"
+            },
+            {
+                id: 9,
+                name: "Zelon Signature Cocktail",
+                description: "Metaxa 12*, mastiha, blood orange, thyme syrup, smoked rosemary",
+                price: "€18",
+                category: "drinks",
+                highlight: "Signature Cocktail"
+            },
+            {
+                id: 10,
+                name: "Burrata & Heirloom Tomatoes",
+                description: "Creamy burrata with heirloom tomatoes, basil oil, aged balsamic",
+                price: "€20",
+                category: "starters",
+                highlight: "Vegetarian"
             }
-            
-            // In a real application, you would send this data to a server
-            alert(`Thank you, ${name}! Your reservation for ${date} for ${guests} guest(s) has been received. We'll confirm within 24 hours.`);
-            reservationForm.reset();
-            
-            // Set minimum date to today
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('date').setAttribute('min', today);
-        });
+        ];
         
-        // Set minimum date for reservation
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('date').setAttribute('min', today);
+        // Render menu items
+        function renderMenuItems(category = 'all') {
+            const menuGrid = document.getElementById('menuGrid');
+            const filteredItems = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+            
+            menuGrid.innerHTML = filteredItems.map(item => `
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">${item.name}</h3>
+                        <div class="menu-item-price">${item.price}</div>
+                    </div>
+                    <p class="menu-item-description">${item.description}</p>
+                    ${item.highlight ? `<div class="menu-item-highlight">${item.highlight}</div>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        // Initialize menu
+        renderMenuItems();
+        
+        // Menu category filtering
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Filter menu items
+                const category = button.getAttribute('data-category');
+                renderMenuItems(category);
+            });
+        });
         
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1226,6 +2001,29 @@
                     });
                 }
             });
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all content sections
+        document.querySelectorAll('.content-section, .about-section, .restaurant-slider-section').forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
         });
     </script>
 </body>
